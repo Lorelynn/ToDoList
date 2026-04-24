@@ -24,6 +24,8 @@ function App() {
   const append = (e) =>{
     e.preventDefault()
 
+    if(input.trim() === "") return;
+
     const daftarBarang = {
       id : Date.now(),
       name : input,
@@ -34,15 +36,19 @@ function App() {
     setInput("");
   }
 
+  const deleteAll = () => {
+    setList([]);
+  }
+
   const setStatusList = (id, status) => {
     setList(list.map((item) => item.id === id ? {...item, isComplete: status} : item));
   }
 
   return (
     <>
-      <div>
-
-        <h2>ToDo List</h2>
+      <div className='list'>
+        
+        <span className='title'>ToDo List</span>
 
         <form className='input-container' onSubmit={append}>
           <input 
@@ -55,14 +61,23 @@ function App() {
         </form>
 
 
-        <div>
+        <div className='todo-list'>
           {list.map((item) => (
-            <div> 
-              <input type='checkbox'/>
-              <li>{item.name}</li>
+            <div 
+              key={item.name} 
+              className={`todo-item ${item.isComplete ? 'completed' : ''}`}> 
+              
+              <input 
+                type='checkbox' 
+                checked={item.isComplete} 
+                onChange={(e) => setStatusList(item.id, e.target.checked)}/>
+              <span>{item.name}</span>
+
             </div>
           ))}
         </div>
+
+        <button className='delete-button' onClick={() => deleteAll()}>Delete All List</button>
     
       </div>
 
